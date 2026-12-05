@@ -5,6 +5,7 @@
   var WHATSAPP = '584128824494';
   var WA_TEXT = 'Hola, vengo de Milandingpage.net y quiero información para mi landing page.';
   var SALUDO = '¡Hola! Soy el asistente de Milandingpage.net. Elige una opción o escribe tu pregunta.';
+  var BTN_BOTTOM = 96; // distancia del botón 💬 al borde inferior (px). Súbelo si queda pegado al botón de WhatsApp
   var NO_ENTIENDO = 'No tengo esa información a la mano. Escríbenos por WhatsApp y te respondemos personalmente.';
 
   // Cada respuesta: label (botón), keywords (palabras que activan la respuesta), text, wa (muestra botón de WhatsApp)
@@ -51,9 +52,9 @@
   // ========================================
 
   var css = '' +
-  '#mlp-btn{position:fixed;right:20px;bottom:20px;z-index:99999;width:60px;height:60px;border-radius:50%;border:0;background:#3b1d08;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}' +
+  '#mlp-btn{position:fixed;right:20px;bottom:' + BTN_BOTTOM + 'px;z-index:99999;width:60px;height:60px;border-radius:50%;border:0;background:#3b1d08;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}' +
   '#mlp-btn:focus-visible,#mlp-send:focus-visible,.mlp-q:focus-visible{outline:3px solid #3b1d08;outline-offset:2px}' +
-  '#mlp-box{position:fixed;right:20px;bottom:92px;z-index:99999;width:340px;max-width:calc(100vw - 24px);height:480px;max-height:calc(100vh - 120px);background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+  '#mlp-box{position:fixed;right:20px;bottom:' + (BTN_BOTTOM + 72) + 'px;z-index:99999;width:340px;max-width:calc(100vw - 24px);height:480px;max-height:calc(100vh - ' + (BTN_BOTTOM + 100) + 'px);background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
   '#mlp-box.open{display:flex}' +
   '#mlp-head{background:#3b1d08;color:#fff;padding:14px 16px;font-weight:600;font-size:15px}' +
   '#mlp-msgs{flex:1;overflow-y:auto;padding:12px;background:#fdf6ef;display:flex;flex-direction:column;gap:8px}' +
