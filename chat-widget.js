@@ -6,6 +6,8 @@
   var WA_TEXT = 'Hola, vengo de Milandingpage.net y quiero información para mi landing page.';
   var SALUDO = '¡Hola! Soy el asistente de Milandingpage.net. Elige una opción o escribe tu pregunta.';
   var BTN_BOTTOM = 96; // distancia del botón 💬 al borde inferior (px). Súbelo si queda pegado al botón de WhatsApp
+  var BTN_IMAGE = ''; // nombre de tu imagen para el botón, por ejemplo 'logo.png'. Déjalo vacío para usar el símbolo de abajo
+  var BTN_EMOJI = '?'; // símbolo o emoji que se usa si BTN_IMAGE está vacío (por ejemplo '?', '💬' o '🤖')
   var NO_ENTIENDO = 'No tengo esa información a la mano. Escríbenos por WhatsApp y te respondemos personalmente.';
 
   // Cada respuesta: label (botón), keywords (palabras que activan la respuesta), text, wa (muestra botón de WhatsApp)
@@ -52,7 +54,8 @@
   // ========================================
 
   var css = '' +
-  '#mlp-btn{position:fixed;right:20px;bottom:' + BTN_BOTTOM + 'px;z-index:99999;width:60px;height:60px;border-radius:50%;border:0;background:#3b1d08;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}' +
+  '#mlp-btn{position:fixed;right:20px;bottom:' + BTN_BOTTOM + 'px;z-index:99999;width:60px;height:60px;border-radius:50%;border:0;background:#3b1d08;color:#fff;font-size:34px;font-weight:700;line-height:1;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}' +
+  '#mlp-btn{padding:0;overflow:hidden}#mlp-btn img{width:100%;height:100%;object-fit:cover;display:block}' +
   '#mlp-btn:focus-visible,#mlp-send:focus-visible,.mlp-q:focus-visible{outline:3px solid #3b1d08;outline-offset:2px}' +
   '#mlp-box{position:fixed;right:20px;bottom:' + (BTN_BOTTOM + 72) + 'px;z-index:99999;width:340px;max-width:calc(100vw - 24px);height:480px;max-height:calc(100vh - ' + (BTN_BOTTOM + 100) + 'px);background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
   '#mlp-box.open{display:flex}' +
@@ -76,7 +79,15 @@
   var btn = document.createElement('button');
   btn.id = 'mlp-btn';
   btn.setAttribute('aria-label', 'Abrir chat');
-  btn.textContent = '💬';
+  if (BTN_IMAGE) {
+    var img = document.createElement('img');
+    img.src = BTN_IMAGE;
+    img.alt = '';
+    img.onerror = function () { img.remove(); btn.textContent = BTN_EMOJI; };
+    btn.appendChild(img);
+  } else {
+    btn.textContent = BTN_EMOJI;
+  }
 
   var box = document.createElement('div');
   box.id = 'mlp-box';
